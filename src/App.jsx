@@ -1,121 +1,148 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import heroImg from './assets/hero.png'
-import './App.css'
+import React, { useState } from 'react';
+import { motion as Motion, AnimatePresence } from 'framer-motion';
+import { 
+  Utensils, 
+  Soup, 
+  Flame, 
+  Fish, 
+  Pizza, 
+  Cookie, 
+  Shuffle,
+  RefreshCw
+} from 'lucide-react';
+import { categories, menus } from './data/menus';
+import './App.css';
+
+const iconMap = {
+  Utensils,
+  Soup,
+  Flame,
+  Fish,
+  Pizza,
+  Cookie
+};
 
 function App() {
-  const [count, setCount] = useState(0)
+  const [activeCategory, setActiveCategory] = useState('all');
+  const [selectedMenu, setSelectedMenu] = useState(null);
+  const [isShuffling, setIsShuffling] = useState(false);
+
+  const filteredMenus = activeCategory === 'all' 
+    ? menus 
+    : menus.filter(menu => menu.category === activeCategory);
+
+  const handleShuffle = () => {
+    if (isShuffling) return;
+    
+    setIsShuffling(true);
+    setSelectedMenu(null);
+
+    // Simulate shuffling animation delay
+    setTimeout(() => {
+      const randomIndex = Math.floor(Math.random() * filteredMenus.length);
+      setSelectedMenu(filteredMenus[randomIndex]);
+      setIsShuffling(false);
+    }, 1500);
+  };
 
   return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
+    <div className="app-container">
+      <header className="header">
+        <Motion.h1 
+          initial={{ y: -20, opacity: 0 }}
+          animate={{ y: 0, opacity: 1 }}
+          transition={{ duration: 0.5 }}
         >
-          Count is {count}
+          Luncher
+        </Motion.h1>
+        <Motion.p
+          initial={{ y: -10, opacity: 0 }}
+          animate={{ y: 0, opacity: 1 }}
+          transition={{ duration: 0.5, delay: 0.2 }}
+        >
+          Can't decide? Let us pick your lunch!
+        </Motion.p>
+      </header>
+
+      <div className="category-filter">
+        {categories.map((cat, index) => {
+          const Icon = iconMap[cat.icon] || Utensils;
+          return (
+            <Motion.button
+              key={cat.id}
+              className={`category-btn ${activeCategory === cat.id ? 'active' : ''}`}
+              onClick={() => setActiveCategory(cat.id)}
+              initial={{ scale: 0.8, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              transition={{ duration: 0.3, delay: index * 0.05 }}
+              whileHover={{ y: -2 }}
+              whileTap={{ scale: 0.95 }}
+            >
+              <Icon size={18} />
+              {cat.name}
+            </Motion.button>
+          );
+        })}
+      </div>
+
+      <main className="main-card">
+        <div className="result-container">
+          <AnimatePresence mode="wait">
+            {isShuffling ? (
+              <Motion.div
+                key="shuffling"
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                className="shuffling-indicator"
+              >
+                <Motion.div
+                  animate={{ rotate: 360 }}
+                  transition={{ repeat: Infinity, duration: 1, ease: "linear" }}
+                >
+                  <RefreshCw size={48} color="var(--primary-color)" />
+                </Motion.div>
+                <p style={{ marginTop: '1rem', fontWeight: 600 }}>Shuffling...</p>
+              </Motion.div>
+            ) : selectedMenu ? (
+              <Motion.div
+                key="result"
+                initial={{ scale: 0.8, opacity: 0, y: 20 }}
+                animate={{ scale: 1, opacity: 1, y: 0 }}
+                transition={{ type: "spring", damping: 12, stiffness: 200 }}
+              >
+                <span className="result-category">{selectedMenu.category}</span>
+                <h2 className="result-name">{selectedMenu.name}</h2>
+                <p className="result-description">{selectedMenu.description}</p>
+              </Motion.div>
+            ) : (
+              <Motion.div
+                key="placeholder"
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+              >
+                <Utensils size={64} color="#ddd" />
+                <p style={{ marginTop: '1rem', color: '#aaa' }}>Select a category and shuffle!</p>
+              </Motion.div>
+            )}
+          </AnimatePresence>
+        </div>
+
+        <button 
+          className="shuffle-btn" 
+          onClick={handleShuffle}
+          disabled={isShuffling || filteredMenus.length === 0}
+        >
+          <Shuffle size={24} />
+          {selectedMenu ? 'Try Again' : 'Pick for Me'}
         </button>
-      </section>
+      </main>
 
-      <div className="ticks"></div>
-
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
-
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
-  )
+      <footer className="footer">
+        <p>© 2026 Luncher. Happy Eating!</p>
+      </footer>
+    </div>
+  );
 }
 
-export default App
+export default App;
