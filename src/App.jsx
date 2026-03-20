@@ -45,7 +45,10 @@ function App() {
 
   const filteredMenus = activeCategory === 'all' 
     ? menus 
-    : menus.filter(menu => menu.category === activeCategory);
+    : menus.filter(menu => {
+        const categoryObj = categories.find(c => c.id === activeCategory);
+        return menu.category === categoryObj?.name;
+      });
 
   const handleShuffle = () => {
     if (isShuffling) return;
