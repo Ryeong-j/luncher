@@ -5,11 +5,12 @@
 
 ## 2. Detailed Features & Plan
 
-### Current Status: Completed Initial Development
+### Current Status: Completed Phase 2 (Localization & Ladder Game)
 - [x] Foundation (Vite, React, Menus)
-- [x] Core Functionality (Shuffle logic, Filtering)
 - [x] Visual Design & Interactivity (Glassmorphism, Framer Motion)
-- [x] Refinement (Mobile responsive, linting)
+- [x] Localization (Entire app translated to Korean)
+- [x] Logo Fix (Fixed text clipping issue)
+- [x] Ladder Game (Custom menu picker functionality)
 
 ## 3. Design Standards
 - **Styling**: Vanilla CSS (Modern CSS features like Grid/Flexbox, Variables).

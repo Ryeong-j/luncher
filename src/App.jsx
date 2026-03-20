@@ -10,7 +10,10 @@ import {
   IceCream,
   Globe,
   Shuffle,
-  RefreshCw
+  RefreshCw,
+  Plus,
+  X,
+  Target
 } from 'lucide-react';
 import { categories, menus } from './data/menus';
 import './App.css';
@@ -27,9 +30,14 @@ const iconMap = {
 };
 
 function App() {
+  const [mode, setMode] = useState('random'); // 'random' or 'ladder'
   const [activeCategory, setActiveCategory] = useState('all');
   const [selectedMenu, setSelectedMenu] = useState(null);
   const [isShuffling, setIsShuffling] = useState(false);
+  
+  // Custom menu for ladder game
+  const [customInput, setCustomInput] = useState('');
+  const [customMenus, setCustomMenus] = useState([]);
 
   const filteredMenus = activeCategory === 'all' 
     ? menus 
@@ -41,12 +49,30 @@ function App() {
     setIsShuffling(true);
     setSelectedMenu(null);
 
-    // Simulate shuffling animation delay
+    const targetList = mode === 'random' ? filteredMenus : customMenus;
+
+    if (targetList.length === 0) {
+      setIsShuffling(false);
+      return;
+    }
+
     setTimeout(() => {
-      const randomIndex = Math.floor(Math.random() * filteredMenus.length);
-      setSelectedMenu(filteredMenus[randomIndex]);
+      const randomIndex = Math.floor(Math.random() * targetList.length);
+      const result = targetList[randomIndex];
+      setSelectedMenu(mode === 'random' ? result : { name: result, category: '나의 선택', description: '직접 고른 메뉴 중 하나가 당첨되었습니다!' });
       setIsShuffling(false);
     }, 1500);
+  };
+
+  const addCustomMenu = () => {
+    if (customInput.trim()) {
+      setCustomMenus([...customMenus, customInput.trim()]);
+      setCustomInput('');
+    }
+  };
+
+  const removeCustomMenu = (index) => {
+    setCustomMenus(customMenus.filter((_, i) => i !== index));
   };
 
   return (
@@ -64,30 +90,81 @@ function App() {
           animate={{ y: 0, opacity: 1 }}
           transition={{ duration: 0.5, delay: 0.2 }}
         >
-          Can't decide? Let us pick your lunch!
+          오늘 뭐 먹을지 고민되시나요? Luncher가 정해드립니다!
         </Motion.p>
       </header>
 
-      <div className="category-filter">
-        {categories.map((cat, index) => {
-          const Icon = iconMap[cat.icon] || Utensils;
-          return (
-            <Motion.button
-              key={cat.id}
-              className={`category-btn ${activeCategory === cat.id ? 'active' : ''}`}
-              onClick={() => setActiveCategory(cat.id)}
-              initial={{ scale: 0.8, opacity: 0 }}
-              animate={{ scale: 1, opacity: 1 }}
-              transition={{ duration: 0.3, delay: index * 0.05 }}
-              whileHover={{ y: -2 }}
-              whileTap={{ scale: 0.95 }}
-            >
-              <Icon size={18} />
-              {cat.name}
-            </Motion.button>
-          );
-        })}
+      <div className="mode-selector">
+        <button 
+          className={`mode-btn ${mode === 'random' ? 'active' : ''}`}
+          onClick={() => { setMode('random'); setSelectedMenu(null); }}
+        >
+          랜덤 추천
+        </button>
+        <button 
+          className={`mode-btn ${mode === 'ladder' ? 'active' : ''}`}
+          onClick={() => { setMode('ladder'); setSelectedMenu(null); }}
+        >
+          내가 정하기 (사다리)
+        </button>
       </div>
+
+      {mode === 'random' ? (
+        <div className="category-filter">
+          {categories.map((cat, index) => {
+            const Icon = iconMap[cat.icon] || Utensils;
+            return (
+              <Motion.button
+                key={cat.id}
+                className={`category-btn ${activeCategory === cat.id ? 'active' : ''}`}
+                onClick={() => setActiveCategory(cat.id)}
+                initial={{ scale: 0.8, opacity: 0 }}
+                animate={{ scale: 1, opacity: 1 }}
+                transition={{ duration: 0.3, delay: index * 0.05 }}
+                whileHover={{ y: -2 }}
+                whileTap={{ scale: 0.95 }}
+              >
+                <Icon size={18} />
+                {cat.name}
+              </Motion.button>
+            );
+          })}
+        </div>
+      ) : (
+        <div style={{ width: '100%', maxWidth: '500px' }}>
+          <div className="ladder-input-group">
+            <input 
+              type="text" 
+              className="ladder-input" 
+              placeholder="먹고 싶은 메뉴를 입력하세요" 
+              value={customInput}
+              onChange={(e) => setCustomInput(e.target.value)}
+              onKeyPress={(e) => e.key === 'Enter' && addCustomMenu()}
+            />
+            <button className="add-btn" onClick={addCustomMenu}>
+              <Plus size={24} />
+            </button>
+          </div>
+          <div className="custom-menu-list">
+            <AnimatePresence>
+              {customMenus.map((menu, index) => (
+                <Motion.div 
+                  key={index}
+                  initial={{ scale: 0, opacity: 0 }}
+                  animate={{ scale: 1, opacity: 1 }}
+                  exit={{ scale: 0, opacity: 0 }}
+                  className="custom-menu-item"
+                >
+                  {menu}
+                  <button className="remove-btn" onClick={() => removeCustomMenu(index)}>
+                    <X size={14} />
+                  </button>
+                </Motion.div>
+              ))}
+            </AnimatePresence>
+          </div>
+        </div>
+      )}
 
       <main className="main-card">
         <div className="result-container">
@@ -106,7 +183,7 @@ function App() {
                 >
                   <RefreshCw size={48} color="var(--primary-color)" />
                 </Motion.div>
-                <p style={{ marginTop: '1rem', fontWeight: 600 }}>Shuffling...</p>
+                <p style={{ marginTop: '1rem', fontWeight: 600 }}>메뉴를 고르는 중...</p>
               </Motion.div>
             ) : selectedMenu ? (
               <Motion.div
@@ -125,8 +202,17 @@ function App() {
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
               >
-                <Utensils size={64} color="#ddd" />
-                <p style={{ marginTop: '1rem', color: '#aaa' }}>Select a category and shuffle!</p>
+                {mode === 'random' ? (
+                  <>
+                    <Utensils size={64} color="#ddd" />
+                    <p style={{ marginTop: '1rem', color: '#aaa' }}>카테고리를 선택하고 버튼을 눌러보세요!</p>
+                  </>
+                ) : (
+                  <>
+                    <Target size={64} color="#ddd" />
+                    <p style={{ marginTop: '1rem', color: '#aaa' }}>메뉴를 추가하고 사다리를 돌려보세요!</p>
+                  </>
+                )}
               </Motion.div>
             )}
           </AnimatePresence>
@@ -135,15 +221,15 @@ function App() {
         <button 
           className="shuffle-btn" 
           onClick={handleShuffle}
-          disabled={isShuffling || filteredMenus.length === 0}
+          disabled={isShuffling || (mode === 'random' ? filteredMenus.length === 0 : customMenus.length === 0)}
         >
           <Shuffle size={24} />
-          {selectedMenu ? 'Try Again' : 'Pick for Me'}
+          {selectedMenu ? '다시 고르기' : mode === 'random' ? '메뉴 추천받기' : '사다리 타기'}
         </button>
       </main>
 
       <footer className="footer">
-        <p>© 2026 Luncher. Happy Eating!</p>
+        <p>© 2026 Luncher. 맛있는 식사 되세요!</p>
       </footer>
     </div>
   );
