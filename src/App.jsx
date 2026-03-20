@@ -7,6 +7,8 @@ import {
   Fish, 
   Pizza, 
   Cookie, 
+  IceCream,
+  Globe,
   Shuffle,
   RefreshCw
 } from 'lucide-react';
@@ -19,7 +21,9 @@ const iconMap = {
   Flame,
   Fish,
   Pizza,
-  Cookie
+  Cookie,
+  IceCream,
+  Globe
 };
 
 function App() {

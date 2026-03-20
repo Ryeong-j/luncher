@@ -5,6 +5,8 @@ export const categories = [
   { id: 'japanese', name: 'Japanese', icon: 'Fish' },
   { id: 'western', name: 'Western', icon: 'Pizza' },
   { id: 'snack', name: 'Snack', icon: 'Cookie' },
+  { id: 'dessert', name: 'Dessert', icon: 'IceCream' },
+  { id: 'international', name: 'International', icon: 'Globe' },
 ];
 
 export const menus = [
@@ -21,6 +23,19 @@ export const menus = [
   { id: 11, name: 'Ramen', category: 'japanese', description: 'Hot noodle soup with various toppings.' },
   { id: 12, name: 'Gimbap', category: 'snack', description: 'Seaweed rice rolls with various fillings.' },
   { id: 13, name: 'Steak', category: 'western', description: 'Premium grilled beef cooked to your preference.' },
-  { id: 14, name: 'Pho', category: 'western', description: 'Vietnamese rice noodle soup (categorized broadly as International/Western style in some contexts).' },
+  { id: 14, name: 'Pho', category: 'international', description: 'Vietnamese rice noodle soup.' },
   { id: 15, name: 'Galbitang', category: 'korean', description: 'Clear soup made with beef short ribs.' },
+  { id: 16, name: 'Pad Thai', category: 'international', description: 'Thai stir-fried rice noodles with a tangy sauce.' },
+  { id: 17, name: 'Tacos', category: 'international', description: 'Mexican corn or flour tortillas filled with various toppings.' },
+  { id: 18, name: 'Fried Chicken', category: 'western', description: 'Crispy and juicy deep-fried chicken.' },
+  { id: 19, name: 'Mapo Tofu', category: 'chinese', description: 'Spicy Sichuan tofu dish with minced meat.' },
+  { id: 20, name: 'Udon', category: 'japanese', description: 'Thick wheat noodles in a savory broth.' },
+  { id: 21, name: 'Gamjatang', category: 'korean', description: 'Hearty pork back-bone stew with potatoes.' },
+  { id: 22, name: 'Sundae Gukbap', category: 'korean', description: 'Korean sausage soup with rich broth.' },
+  { id: 23, name: 'Croissant', category: 'dessert', description: 'Buttery and flaky French pastry.' },
+  { id: 24, name: 'Bingsu', category: 'dessert', description: 'Korean shaved ice dessert with sweet toppings.' },
+  { id: 25, name: 'Waffles', category: 'dessert', description: 'Crispy and soft breakfast favorite, perfect for dessert.' },
+  { id: 26, name: 'Donuts', category: 'dessert', description: 'Sweet fried dough treats with various glazes.' },
+  { id: 27, name: 'Naengmyeon', category: 'korean', description: 'Refreshing Korean cold buckwheat noodles.' },
+  { id: 28, name: 'Curry', category: 'international', description: 'Flavorful dish with a spiced sauce, common in India and Japan.' },
 ];
