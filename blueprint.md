@@ -5,13 +5,14 @@
 
 ## 2. Detailed Features & Plan
 
-### Current Status: Completed Phase 3 (Cute Theme & Interactive Visuals)
+### Current Status: Completed Phase 4 (Appetite Theme & UI Refinement)
 - [x] Foundation (Vite, React, Menus)
-- [x] Visual Design (Cute Pastel Theme, Rounded Corners)
+- [x] Visual Design (Appetite-stimulating Orange/Red Theme)
 - [x] Typography (Fredoka Rounded Font)
 - [x] Logo Update (Luncher 🚀)
-- [x] Data Enrichment (Food emojis added to all menus)
-- [x] Interactive Ladder Game (Visual selection animation)
+- [x] Localization (Entire app translated to Korean)
+- [x] UI Refinement (Improved alignment, spacing, and professional slogan)
+- [x] Roulette Feature (Renamed from Ladder Game, improved visual selection)
 
 ## 3. Design Standards
 - **Styling**: Vanilla CSS (Modern CSS features like Grid/Flexbox, Variables).
